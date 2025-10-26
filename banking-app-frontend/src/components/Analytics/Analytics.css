@@ -61,6 +61,13 @@
   background: #f8f9fa;
   padding: 1.5rem;
   border-radius: 12px;
+  min-height: 400px; /* Add this */
+  overflow: visible; /* Add this */
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Increased from 400px */
+  gap: 2rem;
 }
 
 .chart-card h3 {

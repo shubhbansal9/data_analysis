@@ -1,6 +1,17 @@
-import React from 'react';
-import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import './Analytics.css';
+import React from "react";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import "./Analytics.css";
 
 const Analytics = ({ customers, accounts, loans, cards }) => {
   // Calculate statistics
@@ -14,9 +25,9 @@ const Analytics = ({ customers, accounts, loans, cards }) => {
     return acc;
   }, {});
 
-  const accountChartData = Object.keys(accountTypes).map(type => ({
+  const accountChartData = Object.keys(accountTypes).map((type) => ({
     name: type,
-    value: accountTypes[type]
+    value: accountTypes[type],
   }));
 
   // Loan type distribution
@@ -25,17 +36,17 @@ const Analytics = ({ customers, accounts, loans, cards }) => {
     return acc;
   }, {});
 
-  const loanChartData = Object.keys(loanTypes).map(type => ({
+  const loanChartData = Object.keys(loanTypes).map((type) => ({
     name: type,
-    amount: loanTypes[type]
+    amount: loanTypes[type],
   }));
 
-  const COLORS = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b'];
+  const COLORS = ["#667eea", "#764ba2", "#f093fb", "#4facfe", "#43e97b"];
 
   return (
     <div className="analytics-container">
       <h2 className="analytics-title">Analytics Dashboard</h2>
-      
+
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-icon">👥</div>
@@ -86,7 +97,10 @@ const Analytics = ({ customers, accounts, loans, cards }) => {
                 dataKey="value"
               >
                 {accountChartData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
                 ))}
               </Pie>
               <Tooltip />
@@ -96,12 +110,36 @@ const Analytics = ({ customers, accounts, loans, cards }) => {
 
         <div className="chart-card">
           <h3>Loans by Type</h3>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={loanChartData}>
-              <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
-              <YAxis />
-              <Tooltip formatter={(value) => `₹${(value / 1000000).toFixed(2)}M`} />
-              <Bar dataKey="amount" fill="#667eea" />
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart
+              data={loanChartData}
+              margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
+            >
+              <XAxis
+                dataKey="name"
+                angle={-45}
+                textAnchor="end"
+                height={100}
+                interval={0}
+              />
+              <YAxis
+                tickFormatter={(value) => `₹${(value / 1000000).toFixed(1)}M`}
+              />
+              <Tooltip
+                formatter={(value) => `₹${value.toLocaleString()}`}
+                contentStyle={{
+                  background: "rgba(255, 255, 255, 0.95)",
+                  border: "1px solid #ccc",
+                  borderRadius: "8px",
+                }}
+              />
+              <Legend />
+              <Bar
+                dataKey="amount"
+                fill="#667eea"
+                name="Loan Amount"
+                radius={[8, 8, 0, 0]}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
