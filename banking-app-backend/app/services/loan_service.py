@@ -4,11 +4,11 @@ from app.utils.mock_data import mock_db
 import os
 import random
 
-USE_MYSQL = os.getenv('USE_MYSQL', 'False').lower() == 'true'
+USE_DATABASE = os.getenv('USE_DATABASE', 'False').lower() == 'true'
 
 def get_all_loans():
     """Get all loans"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         loans = Loan.query.all()
         return [loan.to_dict() for loan in loans]
     else:
@@ -16,7 +16,7 @@ def get_all_loans():
 
 def get_loans_by_customer(cust_id):
     """Get all loans for a specific customer"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         loans = Loan.query.filter_by(cust_id=cust_id).all()
         return [loan.to_dict() for loan in loans]
     else:
@@ -24,7 +24,7 @@ def get_loans_by_customer(cust_id):
 
 def get_loan_by_number(loan_number):
     """Get loan by number"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         loan = Loan.query.get(loan_number)
         return loan.to_dict() if loan else None
     else:
@@ -33,7 +33,7 @@ def get_loan_by_number(loan_number):
 
 def create_loan(data):
     """Create a new loan"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         # Generate loan number if not provided
         loan_number = data.get('loan_number', str(random.randint(10000, 99999)))
         
@@ -58,7 +58,7 @@ def create_loan(data):
 
 def update_loan(loan_number, data):
     """Update loan information"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         loan = Loan.query.get(loan_number)
         if not loan:
             return None
@@ -79,7 +79,7 @@ def update_loan(loan_number, data):
 
 def delete_loan(loan_number):
     """Delete a loan"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         loan = Loan.query.get(loan_number)
         if not loan:
             return False

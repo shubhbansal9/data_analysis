@@ -1,28 +1,30 @@
 import os
-from datetime import timedelta
 
 class Config:
-    # Secret key for session management
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
+    # Secret key
+    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key')
     
     # Database configuration
-    USE_MYSQL = os.getenv('USE_MYSQL', 'False').lower() == 'true'
+    USE_DATABASE = os.getenv('USE_DATABASE', 'False').lower() == 'true'
+    DB_TYPE = os.getenv('DB_TYPE', 'sqlite')
     
-    if USE_MYSQL:
-        # MySQL Database URI
-        MYSQL_USER = os.getenv('MYSQL_USER', 'root')
-        MYSQL_PASSWORD = os.getenv('MYSQL_PASSWORD', '')
-        MYSQL_HOST = os.getenv('MYSQL_HOST', 'localhost')
-        MYSQL_PORT = os.getenv('MYSQL_PORT', '3306')
-        MYSQL_DATABASE = os.getenv('MYSQL_DATABASE', 'banking_app')
-        
-        SQLALCHEMY_DATABASE_URI = f"mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DATABASE}"
+    # Print for debugging
+    print(f"[CONFIG] USE_DATABASE = {USE_DATABASE}")
+    print(f"[CONFIG] DB_TYPE = {DB_TYPE}")
+    
+    if USE_DATABASE:
+        if DB_TYPE == 'sqlite':
+            # Get absolute path for database
+            import os
+            basedir = os.path.abspath(os.path.dirname(__file__))
+            db_path = os.path.join(os.path.dirname(basedir), 'banking_app.db')
+            SQLALCHEMY_DATABASE_URI = f'sqlite:///{db_path}'
+            print(f"[CONFIG] Database will be created at: {db_path}")
+        else:
+            SQLALCHEMY_DATABASE_URI = 'sqlite:///banking_app.db'
     else:
-        # SQLite for development (optional)
-        SQLALCHEMY_DATABASE_URI = 'sqlite:///banking.db'
+        SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
     
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    
-    # JSON configuration
     JSON_SORT_KEYS = False
     JSONIFY_PRETTYPRINT_REGULAR = True

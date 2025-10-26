@@ -4,11 +4,11 @@ from app.utils.mock_data import mock_db
 import os
 import random
 
-USE_MYSQL = os.getenv('USE_MYSQL', 'False').lower() == 'true'
+USE_DATABASE = os.getenv('USE_DATABASE', 'False').lower() == 'true'
 
 def get_all_accounts():
     """Get all accounts"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         accounts = Account.query.all()
         return [account.to_dict() for account in accounts]
     else:
@@ -16,7 +16,7 @@ def get_all_accounts():
 
 def get_accounts_by_customer(cust_id):
     """Get all accounts for a specific customer"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         accounts = Account.query.filter_by(cust_id=cust_id).all()
         return [account.to_dict() for account in accounts]
     else:
@@ -24,7 +24,7 @@ def get_accounts_by_customer(cust_id):
 
 def get_account_by_id(account_id):
     """Get account by ID"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         account = Account.query.get(account_id)
         return account.to_dict() if account else None
     else:
@@ -33,7 +33,7 @@ def get_account_by_id(account_id):
 
 def create_account(data):
     """Create a new account"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         # Generate account ID if not provided
         account_id = data.get('account_id', str(random.randint(10000000, 99999999)))
         
@@ -58,7 +58,7 @@ def create_account(data):
 
 def update_account(account_id, data):
     """Update account information"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         account = Account.query.get(account_id)
         if not account:
             return None
@@ -79,7 +79,7 @@ def update_account(account_id, data):
 
 def delete_account(account_id):
     """Delete an account"""
-    if USE_MYSQL:
+    if USE_DATABASE:
         account = Account.query.get(account_id)
         if not account:
             return False
