@@ -1,7 +1,7 @@
 import React from 'react';
 import './Header.css';
 
-const Header = () => {
+const Header = ({ user, onLogout }) => {
   return (
     <header className="header">
       <div className="header-content">
@@ -21,8 +21,16 @@ const Header = () => {
         <div className="header-actions">
           <div className="user-info">
             <div className="user-avatar">M</div>
-            <span>Manager</span>
+            <div className="user-details">
+              <span className="user-name">{user ? user.customer_name : 'Manager'}</span>
+              <span className="user-role">{user ? user.role : 'manager'}</span>
+            </div>
           </div>
+          {onLogout && (
+            <button className="logout-button" onClick={onLogout}>
+              Logout
+            </button>
+          )}
         </div>
       </div>
     </header>

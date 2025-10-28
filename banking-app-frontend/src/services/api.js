@@ -51,6 +51,14 @@ export const addCustomer = async (customerData) => {
   }
   return await api.post('/customers', customerData); // ⬅️ UNCOMMENTED
 };
+export const deleteCustomer = async (custId) => {
+  if (USE_MOCK_DATA) {
+    await delay(300);
+    mockData.customers = mockData.customers.filter((c) => c.cust_id !== custId);
+    return { data: { success: true } };
+  }
+  return await api.delete(`/customers/${custId}`);
+};
 
 // ============= ACCOUNT APIS =============
 
@@ -73,6 +81,16 @@ export const addAccount = async (accountData) => {
     return { data: newAccount };
   }
   return await api.post('/accounts', accountData); // ⬅️ UNCOMMENTED
+};
+export const deleteAccount = async (accountId) => {
+  if (USE_MOCK_DATA) {
+    await delay(300);
+    mockData.accounts = mockData.accounts.filter(
+      (a) => a.account_id !== accountId
+    );
+    return { data: { success: true } };
+  }
+  return await api.delete(`/accounts/${accountId}`);
 };
 
 // ============= LOAN APIS =============
@@ -97,6 +115,14 @@ export const addLoan = async (loanData) => {
   }
   return await api.post('/loans', loanData); // ⬅️ UNCOMMENTED
 };
+export const deleteLoan = async (loanNumber) => {
+  if (USE_MOCK_DATA) {
+    await delay(300);
+    mockData.loans = mockData.loans.filter((l) => l.loan_number !== loanNumber);
+    return { data: { success: true } };
+  }
+  return await api.delete(`/loans/${loanNumber}`);
+};
 
 // ============= CARD APIS =============
 
@@ -118,6 +144,14 @@ export const addCard = async (cardData) => {
     return { data: newCard };
   }
   return await api.post('/cards', cardData); // ⬅️ UNCOMMENTED
+};
+export const deleteCard = async (cardNumber) => {
+  if (USE_MOCK_DATA) {
+    await delay(300);
+    mockData.cards = mockData.cards.filter((c) => c.card_number !== cardNumber);
+    return { data: { success: true } };
+  }
+  return await api.delete(`/cards/${cardNumber}`);
 };
 
 export default api;
